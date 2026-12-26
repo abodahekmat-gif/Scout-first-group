@@ -1,5 +1,5 @@
 const SUPABASE_URL = "https://yxazbcunrokpuenxiata.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_oJN4Wup3MEZeHcN2-Xk5iQ_DO1f4fTb";
+const SUPABASE_ANON_KEY = "sb_publishable_oJN4Wup3MEZeHcN2-XkSiQ_DO1f4fTb";
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 const UNITS = ["الكل", "أشبال", "فتيان", "متقدم", "جوالة", "زهرات", "مرشدات", "دليلات", "قياديين"];
