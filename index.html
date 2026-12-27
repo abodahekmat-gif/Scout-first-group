@@ -4,353 +4,127 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>الفوج الأول — كشاف سوريا</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
-  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script defer src="app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-  <header class="scout-header">
-    <div class="header-inner">
-      <div class="brand-wrap" data-action="home">
-        <div class="logo-box">
-          <img src="logo.png" alt="شعار الفوج الأول" />
-        </div>
-        <div class="brand-text">
-          <span class="brand-title">الفوج الأول</span>
-          <span class="brand-sub">كشاف سوريا — كُن مُستعدّاً</span>
-        </div>
+  <header class="hero">
+    <div class="container hero-inner">
+      <div class="logo-box">
+        <img src="logo.png" alt="شعار الفوج الأول" />
       </div>
-
-      <nav class="header-nav">
-        <button id="nav-home" class="nav-link active" data-action="home">الرئيسية / الأخبار</button>
-        <button id="nav-about" class="nav-link" data-action="about">من نحن</button>
-        <button id="nav-apply" class="nav-link" data-action="apply">طلب انتساب</button>
-        <button id="nav-music" class="nav-link" data-action="music">الفرقة الموسيقية</button>
-      </nav>
-
-      <div class="header-actions">
-        <button class="btn-join" data-action="apply">انضم إلينا</button>
-        <button class="btn-admin" data-action="admin">دخول القائد</button>
+      <div>
+        <h1>الفوج الأول — عراقة، انضباط، وخدمة مجتمع</h1>
+        <p>منصة متكاملة لمتابعة أخبار الفوج وأنشطته، تقديم طلبات الانتساب والفرقة الموسيقية، والحضور والمالية للقيادة.</p>
+        <div class="hero-actions">
+          <button class="btn-gold" onclick="scrollToSection('joinSection')">تقديم طلب انتساب</button>
+          <button class="btn-green" onclick="scrollToSection('musicSection')">الفرقة الموسيقية</button>
+        </div>
       </div>
     </div>
   </header>
 
-  <section class="hero">
-    <div class="hero-inner">
-      <div>
-        <div class="hero-badge">بوابة الفوج الأول الإدارية والإعلامية</div>
-        <h1>الفوج الأول — عراقة، انضباط، وخدمة مجتمع</h1>
-        <p>منصة متكاملة لمتابعة أخبار الفوج وأنشطته، تقديم طلبات الانتساب والفرقة الموسيقية، وإدارة السجلات والحضور والمالية للقيادة.</p>
-        <div class="hero-actions">
-          <button class="btn-gold" data-action="apply">تقديم طلب انتساب</button>
-          <button class="btn-green hero-music-btn" data-action="music">الفرقة الموسيقية</button>
-        </div>
-      </div>
-      <div class="hero-emblem">
-        <img src="logo2.png" alt="شعار كشاف سوريا" />
-      </div>
-    </div>
-  </section>
-
   <main class="container">
-    <!-- الصفحة الرئيسية: الأخبار + من نحن -->
-    <div id="sec-home">
-      <section class="card">
-        <div class="section-head">
-          <div>
-            <span class="section-kicker">المركز الإعلامي</span>
-            <h2 class="section-title">آخر أخبار وإعلانات الفوج الأول</h2>
-          </div>
-          <small class="muted">اضغط على أي بطاقة لقراءة التفاصيل</small>
-        </div>
-        <div id="newsList" class="news-grid">
-          <div class="news-item"><div class="news-body"><p>جاري تحميل الأخبار...</p></div></div>
-        </div>
-      </section>
-
-      <section id="about-section" class="card">
-        <div class="section-head">
-          <div>
-            <span class="section-kicker">هويتنا الكشفية</span>
-            <h2 class="section-title">من نحن</h2>
-          </div>
-        </div>
-        <p class="about-lead">
-          الحركة الكشفية حركة تربوية تطوعية للشباب، غير سياسية، مفتوحة للجميع دون أي تمييز، تعمل وفق الهدف والمبادئ والطريقة الكشفية لتنمية الشباب وبناء مجتمع فاعل.
-        </p>
-        <div class="about-grid">
-          <div class="pillar">
-            <h4>هدفنا</h4>
-            <p>المساهمة في تنمية الشباب ليبلغوا كامل طاقاتهم الجسدية والفكرية والاجتماعية والروحية كأفراد ومواطنين مسؤولين.</p>
-          </div>
-          <div class="pillar">
-            <h4>رسالتنا</h4>
-            <p>تربية الشباب عبر منظومة قيم يستند إليها الوعد والقانون الكشفي لبناء عالم أفضل يثق فيه الناس بذواتهم ويؤثرون إيجاباً.</p>
-          </div>
-          <div class="pillar">
-            <h4>شعارنا</h4>
-            <div class="pillar-motto">كُن مُستعدّاً</div>
-            <p>جاهزية دائمة للعلم، العمل، والخدمة العامة.</p>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <!-- طلب انتساب -->
-    <section id="sec-apply" class="card hidden">
-      <div class="section-head">
-        <div>
-          <span class="section-kicker">العضوية</span>
-          <h2 class="section-title">نموذج طلب انتساب للفوج الأول</h2>
-        </div>
-      </div>
-      <form id="applyForm">
-        <div class="grid">
-          <div><label>الاسم الكامل *</label><input name="full_name" required /></div>
-          <div><label>تاريخ الميلاد</label><input type="date" name="birth_date" /></div>
-          <div><label>رقم الهاتف *</label><input name="phone" required /></div>
-          <div><label>رقم ولي الأمر</label><input name="guardian_phone" /></div>
-          <div>
-            <label>الفرقة المطلوبة *</label>
-            <select name="unit" required>
-              <option value="أشبال">أشبال</option>
-              <option value="فتيان">فتيان</option>
-              <option value="متقدم">متقدم</option>
-              <option value="جوالة">جوالة</option>
-              <option value="زهرات">زهرات</option>
-              <option value="مرشدات">مرشدات</option>
-              <option value="دليلات">دليلات</option>
-              <option value="قياديين">قياديين</option>
-            </select>
-          </div>
-          <div>
-            <label>خبرة كشفية سابقة؟</label>
-            <select name="prev_scout">
-              <option value="false">لا</option>
-              <option value="true">نعم</option>
-            </select>
-          </div>
-        </div>
-        <div class="field-mt">
-          <label>ملاحظات صحية أو طوارئ</label>
-          <textarea name="health_notes" rows="2"></textarea>
-        </div>
-        <div class="actions-mt">
-          <button type="submit" class="btn-green">إرسال طلب الانتساب</button>
-        </div>
-        <div id="applyMsg" class="msg"></div>
-      </form>
+    <!-- قسم الأخبار والأنشطة -->
+    <section id="newsSection" class="card">
+      <h2>آخر الأخبار والأنشطة</h2>
+      <div id="newsList" class="grid"></div>
     </section>
 
-    <!-- التسجيل بالفرقة الموسيقية -->
-    <section id="sec-music" class="card hidden">
-      <div class="section-head">
-        <div>
-          <span class="section-kicker">الموسيقى الكشفية</span>
-          <h2 class="section-title">التسجيل في الفرقة الموسيقية للفوج الأول</h2>
-        </div>
-      </div>
-      <form id="musicForm">
-        <div class="grid">
-          <div><label>الاسم الكامل *</label><input name="full_name" required /></div>
-          <div><label>رقم الهاتف *</label><input name="phone" required /></div>
-          <div>
-            <label>الفرقة الكشفية *</label>
-            <select name="unit" required>
-              <option value="أشبال">أشبال</option>
-              <option value="فتيان">فتيان</option>
-              <option value="متقدم">متقدم</option>
-              <option value="جوالة">جوالة</option>
-              <option value="زهرات">زهرات</option>
-              <option value="مرشدات">مرشدات</option>
-              <option value="دليلات">دليلات</option>
-              <option value="قياديين">قياديين</option>
-            </select>
-          </div>
-          <div><label>آلة العزف *</label><input name="instrument" required placeholder="مثال: طبل كبير، بوق، مبتدئ..." /></div>
-          <div>
-            <label>المستوى / الخبرة</label>
-            <select name="experience">
-              <option value="مبتدئ">مبتدئ</option>
-              <option value="متوسط">متوسط</option>
-              <option value="متقدم">متقدم</option>
-            </select>
-          </div>
-        </div>
-        <div class="field-mt"><label>ملاحظات إضافية</label><textarea name="notes" rows="2"></textarea></div>
-        <div class="actions-mt"><button type="submit" class="btn-gold">إرسال طلب الفرقة الموسيقية</button></div>
-        <div id="musicMsg" class="msg"></div>
+    <!-- قسم تقديم طلب انتساب -->
+    <section id="joinSection" class="card">
+      <h2>تقديم طلب انتساب للفوج</h2>
+      <form id="joinForm" autocomplete="off">
+        <input type="text" id="joinName" placeholder="الاسم الكامل" required />
+        <input type="tel" id="joinPhone" placeholder="رقم الهاتف" required />
+        <select id="joinUnit" required>
+          <option value="">اختر الوحدة / الفرقة</option>
+          <option value="الأشبال">الأشبال</option>
+          <option value="الكشاف">الكشاف</option>
+          <option value="الجوالة">الجوالة</option>
+          <option value="الفرقة الموسيقية">الفرقة الموسيقية</option>
+        </select>
+        <button type="submit" class="btn-green">إرسال الطلب</button>
       </form>
+      <p id="joinStatus" class="status-msg"></p>
     </section>
 
-    <!-- لوحة الأدمن -->
-    <section id="sec-admin" class="hidden">
-      <div id="loginBox" class="card">
-        <h2 class="card-title">تسجيل دخول القائد</h2>
-        <div class="grid">
-          <input type="email" id="adminEmail" placeholder="أدخل البريد الإلكتروني" required>
-          <div><label>كلمة المرور</label><input id="adminPass" type="password" /></div>
-        </div>
-        <div class="field-mt"><button id="loginBtn" class="btn-green">دخول</button></div>
-        <div id="loginMsg" class="msg"></div>
+    <!-- قسم الفرقة الموسيقية -->
+    <section id="musicSection" class="card">
+      <h2>الفرقة الموسيقية</h2>
+      <p>يمكنك الاستفسار أو الانضمام إلى الفرقة الموسيقية من خلال نموذج الانتساب أعلاه واختيار «الفرقة الموسيقية».</p>
+    </section>
+
+    <!-- قسم تسجيل دخول القائد (بدون أي إيميل ثابت) -->
+    <section id="loginSection" class="card">
+      <h2>تسجيل دخول القائد</h2>
+      <form id="loginForm" autocomplete="off">
+        <label for="adminEmail">البريد الإلكتروني</label>
+        <input
+          type="email"
+          id="adminEmail"
+          placeholder="أدخل البريد الإلكتروني"
+          autocomplete="off"
+          required
+        />
+
+        <label for="adminPassword">كلمة المرور</label>
+        <input
+          type="password"
+          id="adminPassword"
+          placeholder="أدخل كلمة المرور"
+          autocomplete="new-password"
+          required
+        />
+
+        <button type="submit" class="btn-green">دخول</button>
+      </form>
+      <p id="loginStatus" class="status-msg error"></p>
+    </section>
+
+    <!-- لوحة القيادة (تظهر فقط بعد تسجيل الدخول) -->
+    <section id="dashboardSection" class="card" style="display: none;">
+      <div class="dashboard-header">
+        <h2>لوحة قيادة الفوج الأول</h2>
+        <button id="logoutBtn" class="btn-danger" type="button">تسجيل خروج</button>
       </div>
 
-      <div id="dashboardBox" class="hidden">
-        <div class="dash-head">
-          <h2 class="card-title no-margin">لوحة قيادة الفوج الأول</h2>
-          <button id="logoutBtn" class="btn-danger">تسجيل خروج</button>
-        </div>
+      <!-- إضافة عضو جديد -->
+      <div class="sub-card">
+        <h3>إضافة عضو جديد</h3>
+        <form id="addMemberForm" autocomplete="off">
+          <input type="text" id="memberName" placeholder="اسم العضو" required />
+          <input type="tel" id="memberPhone" placeholder="رقم الهاتف" />
+          <select id="memberUnit" required>
+            <option value="الأشبال">الأشبال</option>
+            <option value="الكشاف">الكشاف</option>
+            <option value="الجوالة">الجوالة</option>
+            <option value="الفرقة الموسيقية">الفرقة الموسيقية</option>
+          </select>
+          <button type="submit" class="btn-green">إضافة العضو</button>
+        </form>
+      </div>
 
-        <div class="stats">
-          <div class="stat"><span>عدد الأعضاء</span><b id="statMembers">0</b></div>
-          <div class="stat"><span>طلبات بانتظار المراجعة</span><b id="statPending">0</b></div>
-          <div class="stat"><span>طلبات الموسيقى</span><b id="statMusic">0</b></div>
-          <div class="stat stat-in"><span>إجمالي المدخول</span><b id="statIncome">0</b></div>
-          <div class="stat stat-out"><span>إجمالي المصروف</span><b id="statExpense">0</b></div>
-          <div class="stat"><span>رصيد الصندوق الصافي</span><b id="statBalance">0</b></div>
-        </div>
-
-        <div class="card">
-          <h3 class="card-title">بحث شامل عن عضو / منتسب</h3>
-          <input id="personSearch" placeholder="اكتب اسم الشخص أو رقم الهاتف..." />
-          <div id="personProfile" class="profile-box">اكتب اسماً للبحث وعرض كافة بياناته، فرقته، الموسيقى، وسجل حضوره.</div>
-        </div>
-
-        <div class="card">
-          <h3 class="card-title">سجل الحضور حسب الفرقة</h3>
-          <div class="grid field-mb">
-            <div>
-              <label>الفرقة</label>
-              <select id="attUnit">
-                <option value="أشبال">أشبال</option>
-                <option value="فتيان">فتيان</option>
-                <option value="متقدم">متقدم</option>
-                <option value="جوالة">جوالة</option>
-                <option value="زهرات">زهرات</option>
-                <option value="مرشدات">مرشدات</option>
-                <option value="دليلات">دليلات</option>
-                <option value="قياديين">قياديين</option>
-              </select>
-            </div>
-            <div><label>التاريخ</label><input id="attDate" type="date" /></div>
-            <div><label>ملاحظة الجلسة</label><input id="attNotes" placeholder="مثال: اجتماع أسبوعي / تدريب" /></div>
-          </div>
-          <div id="attMembersList"></div>
-          <div class="actions-sm"><button id="saveAttBtn" class="btn-green">حفظ حضور الفرقة</button></div>
-
-          <h4 class="sub-title">أرشيف الحضور المسجل</h4>
+      <!-- قائمة الأعضاء مع زر إزالة عضو من الفوج -->
+      <div class="sub-card">
+        <h3>أعضاء الفوج</h3>
+        <div class="table-wrap">
           <table>
-            <thead><tr><th>الاسم</th><th>الفرقة</th><th>التاريخ</th><th>الحالة</th><th>ملاحظة</th></tr></thead>
-            <tbody id="attHistoryTable"></tbody>
-          </table>
-        </div>
-
-        <div class="card">
-          <h3 class="card-title">أنشطة الفرق</h3>
-          <form id="activityForm" class="grid">
-            <div><label>اسم النشاط *</label><input id="actTitle" required placeholder="مثال: مخيم نهاري، مسير..." /></div>
-            <div>
-              <label>الفرقة *</label>
-              <select id="actUnit">
-                <option value="كل الفوج">كل الفوج</option>
-                <option value="أشبال">أشبال</option>
-                <option value="فتيان">فتيان</option>
-                <option value="متقدم">متقدم</option>
-                <option value="جوالة">جوالة</option>
-                <option value="زهرات">زهرات</option>
-                <option value="مرشدات">مرشدات</option>
-                <option value="دليلات">دليلات</option>
-                <option value="قياديين">قياديين</option>
-              </select>
-            </div>
-            <div><label>التاريخ *</label><input id="actDate" type="date" required /></div>
-            <div><label>وصف مختصر</label><input id="actDesc" placeholder="تفاصيل النشاط..." /></div>
-            <div class="align-end"><button class="btn-gold full-w" type="submit">إضافة نشاط</button></div>
-          </form>
-          <table>
-            <thead><tr><th>النشاط</th><th>الفرقة</th><th>التاريخ</th><th>الوصف</th><th>حذف</th></tr></thead>
-            <tbody id="activitiesTable"></tbody>
-          </table>
-        </div>
-
-        <div class="card">
-          <h3 class="card-title">نشر خبر أو إعلان جديد (مع صورة اختيارية)</h3>
-          <form id="newsForm" class="grid">
-            <div><label>العنوان *</label><input id="newsTitle" required /></div>
-            <div><label>التفاصيل *</label><input id="newsBody" required /></div>
-            <div><label>صورة الخبر (اختياري)</label><input id="newsImage" type="file" accept="image/*" /></div>
-            <div class="align-end"><button class="btn-green full-w" type="submit">نشر الخبر</button></div>
-          </form>
-          <h4 class="sub-title">الأخبار المنشورة</h4>
-          <table>
-            <thead><tr><th>العنوان</th><th>الصورة</th><th>التاريخ</th><th>حذف</th></tr></thead>
-            <tbody id="newsAdminTable"></tbody>
-          </table>
-        </div>
-
-        <div class="card">
-          <h3 class="card-title">طلبات الانتساب (مفرزة حسب الفرقة)</h3>
-          <div class="filter-bar" id="unitFilters"></div>
-          <table>
-            <thead><tr><th>الاسم</th><th>الفرقة</th><th>الهاتف</th><th>الحالة</th><th>إجراء</th></tr></thead>
-            <tbody id="appsTable"></tbody>
-          </table>
-        </div>
-
-        <div class="card">
-          <h3 class="card-title">طلبات الانضمام للفرقة الموسيقية</h3>
-          <table>
-            <thead><tr><th>الاسم</th><th>الفرقة</th><th>الآلة</th><th>الهاتف</th><th>الحالة</th><th>إجراء</th></tr></thead>
-            <tbody id="musicTable"></tbody>
-          </table>
-        </div>
-
-        <div class="card">
-          <h3 class="card-title">الصندوق المالي (إضافة مدخول / مصروف)</h3>
-          <form id="financeForm" class="grid">
-            <div>
-              <label>النوع *</label>
-              <select id="finType">
-                <option value="income">مدخول (اشتراك / تبرع)</option>
-                <option value="expense">مصروف (مخيم / معدات / نشاط)</option>
-              </select>
-            </div>
-            <div><label>المبلغ *</label><input id="finAmount" type="number" step="0.01" required /></div>
-            <div><label>التاريخ *</label><input id="finDate" type="date" required /></div>
-            <div><label>المناسبة / السبب *</label><input id="finCategory" required /></div>
-            <div class="align-end"><button class="btn-gold full-w" type="submit">حفظ الحركة</button></div>
-          </form>
-          <h4 class="sub-title">سجل المدخول والمصروف</h4>
-          <table>
-            <thead><tr><th>النوع</th><th>المبلغ</th><th>التاريخ</th><th>المناسبة / التفاصيل</th><th>حذف</th></tr></thead>
-            <tbody id="financesTable"></tbody>
+            <thead>
+              <tr>
+                <th>الاسم</th>
+                <th>الوحدة</th>
+                <th>الهاتف</th>
+                <th>إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="membersTableBody"></tbody>
           </table>
         </div>
       </div>
     </section>
   </main>
 
-  <div id="newsModal" class="modal-backdrop">
-    <div class="modal-card">
-      <img id="modalImg" class="hidden" alt="صورة الخبر" />
-      <div class="modal-body">
-        <div class="modal-meta">
-          <span class="news-tag">الفوج الأول</span>
-          <small id="modalDate" class="muted"></small>
-        </div>
-        <h3 id="modalTitle"></h3>
-        <p id="modalBody"></p>
-        <button id="closeModalBtn" class="btn-green">إغلاق</button>
-      </div>
-    </div>
-  </div>
-
-  <footer>
-    <div class="footer-inner">
-      <div><b>الفوج الأول — كشاف سوريا</b><div class="footer-sub">بوابة إدارية وإعلامية متكاملة</div></div>
-      <div class="footer-copy">جميع الحقوق محفوظة © الفوج الأول</div>
-    </div>
-  </footer>
+  <script src="app.js"></script>
 </body>
 </html>
