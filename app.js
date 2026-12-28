@@ -3,13 +3,21 @@ const SUPABASE_ANON_KEY = "sb_publishable_oJN4Wup3MEZeHcN2-XkSiQ_DO1f4fTb";
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 const UNITS = ["الكل", "أشبال", "فتيان", "متقدم", "جوالة", "زهرات", "مرشدات", "دليلات", "قياديين"];
-let allApps = [], allMusic = [], allMembers = [], allAttendance = [], allActivities = [], allNews = [];
+const REMOVED_STORAGE_KEY = "scout_removed_members_archive_v1";
+
+let allApps = [], allMusic = [], allMembers = [], allRemovedMembers = [], allAttendance = [], allActivities = [], allNews = [];
 let selectedUnit = "الكل";
 
 const today = new Date().toISOString().split("T")[0];
 document.getElementById("finDate").value = today;
 document.getElementById("attDate").value = today;
 document.getElementById("actDate").value = today;
+
+// تفريغ حقول الدخول دائماً
+const emailInput = document.getElementById("adminEmail");
+const passInput = document.getElementById("adminPass");
+if (emailInput) emailInput.value = "";
+if (passInput) passInput.value = "";
 
 // بديل نظيف لـ onerror بالصور بدون كود inline
 document.querySelectorAll("img").forEach(img => {
@@ -81,14 +89,14 @@ async function loadNews() {
   }
   box.innerHTML = allNews.map((n, i) => `
     <div class="news-item" data-news-index="${i}">
-      ${n.image_url ? `<img class="news-img" src="${n.image_url}" alt="${n.title || 'خبر'}" />` : ""}
+      ${n.image_url ? `<img class="news-img" src="${n.image_url}" alt="${escapeHtml(n.title || 'خبر')}" />` : ""}
       <div class="news-body">
         <div class="news-meta">
           <span class="news-tag">الفوج الأول</span>
           <small class="muted">${(n.created_at || "").split("T")[0]}</small>
         </div>
-        <h4>${n.title || "إعلان"}</h4>
-        <p>${n.body || ""}</p>
+        <h4>${escapeHtml(n.title || "إعلان")}</h4>
+        <p>${escapeHtml(n.body || "")}</p>
         <span class="news-read">اقرأ التفاصيل ←</span>
       </div>
     </div>
@@ -108,8 +116,8 @@ function renderNewsAdmin() {
   }
   tbody.innerHTML = allNews.map(n => `
     <tr>
-      <td><b>${n.title || "-"}</b></td>
-      <td>${n.image_url ? `<a href="${n.image_url}" target="_blank" rel="noopener">عرض الصورة</a>` : "بدون صورة"}</td>
+      <td><b>${escapeHtml(n.title || "-")}</b></td>
+      <td>${n.image_url ? `<a href="${escapeHtml(n.image_url)}" target="_blank" rel="noopener">عرض الصورة</a>` : "بدون صورة"}</td>
       <td>${(n.created_at || "").split("T")[0]}</td>
       <td><button class="btn-danger btn-xs" data-del-news="${n.id}">حذف</button></td>
     </tr>
@@ -161,15 +169,25 @@ document.getElementById("saveAttBtn").addEventListener("click", saveAttendance);
 
 async function loginAdmin() {
   const { error } = await sb.auth.signInWithPassword({
-    email: document.getElementById("adminEmail").value,
+    email: document.getElementById("adminEmail").value.trim(),
     password: document.getElementById("adminPass").value
   });
   const msg = document.getElementById("loginMsg");
   if (error) { msg.style.color = "#8b1e24"; msg.textContent = "فشل الدخول: " + error.message; }
-  else { msg.textContent = ""; checkSession(); }
+  else {
+    msg.textContent = "";
+    if (emailInput) emailInput.value = "";
+    if (passInput) passInput.value = "";
+    checkSession();
+  }
 }
 
-async function logoutAdmin() { await sb.auth.signOut(); checkSession(); }
+async function logoutAdmin() {
+  await sb.auth.signOut();
+  if (emailInput) emailInput.value = "";
+  if (passInput) passInput.value = "";
+  checkSession();
+}
 
 async function checkSession() {
   const { data: { session } } = await sb.auth.getSession();
@@ -203,7 +221,7 @@ function renderApps() {
       ? `<button class="btn-green btn-sm" data-app="${a.id}" data-st="approved">قبول</button>
          <button class="btn-danger btn-sm" data-app="${a.id}" data-st="rejected">رفض</button>`
       : `<button class="btn-filter" data-app="${a.id}" data-st="pending">إعادة للمراجعة</button>`;
-    return `<tr><td>${a.full_name}</td><td><span class="badge badge-purple">${a.unit}</span></td><td>${a.phone}</td>
+    return `<tr><td>${escapeHtml(a.full_name)}</td><td><span class="badge badge-purple">${escapeHtml(a.unit)}</span></td><td>${escapeHtml(a.phone)}</td>
             <td><span class="badge badge-${a.status}">${statusLabel[a.status] || a.status}</span></td><td>${actions}</td></tr>`;
   }).join("");
   tbody.querySelectorAll("[data-app]").forEach(btn => {
@@ -223,12 +241,124 @@ function renderMusic() {
       ? `<button class="btn-green btn-sm" data-music="${m.id}" data-st="approved">قبول</button>
          <button class="btn-danger btn-sm" data-music="${m.id}" data-st="rejected">رفض</button>`
       : `<button class="btn-filter" data-music="${m.id}" data-st="pending">إعادة للمراجعة</button>`;
-    return `<tr><td>${m.full_name}</td><td><span class="badge badge-purple">${m.unit}</span></td><td>${m.instrument}</td>
-            <td>${m.phone}</td><td><span class="badge badge-${m.status}">${statusLabel[m.status] || m.status}</span></td><td>${actions}</td></tr>`;
+    return `<tr><td>${escapeHtml(m.full_name)}</td><td><span class="badge badge-purple">${escapeHtml(m.unit)}</span></td><td>${escapeHtml(m.instrument)}</td>
+            <td>${escapeHtml(m.phone)}</td><td><span class="badge badge-${m.status}">${statusLabel[m.status] || m.status}</span></td><td>${actions}</td></tr>`;
   }).join("");
   tbody.querySelectorAll("[data-music]").forEach(btn => {
     btn.addEventListener("click", () => decideMusic(btn.dataset.music, btn.dataset.st));
   });
+}
+
+function renderMembers() {
+  const tbody = document.getElementById("membersTable");
+  if (!tbody) return;
+  if (!allMembers.length) {
+    tbody.innerHTML = `<tr><td colspan="5" class="center-empty">لا يوجد أعضاء في الفوج حالياً</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = allMembers.map(m => `
+    <tr>
+      <td><b>${escapeHtml(m.full_name || "-")}</b></td>
+      <td><span class="badge badge-purple">${escapeHtml(m.unit || "-")}</span></td>
+      <td>${escapeHtml(m.phone || "-")}</td>
+      <td>${escapeHtml(m.birth_date || "-")}</td>
+      <td><button class="btn-danger btn-xs" data-remove-member="${m.id}">إزالة من الفوج</button></td>
+    </tr>
+  `).join("");
+  tbody.querySelectorAll("[data-remove-member]").forEach(btn => {
+    btn.addEventListener("click", () => removeMemberFromGroup(btn.dataset.removeMember));
+  });
+}
+
+function getLocalRemovedMembers() {
+  try {
+    const raw = localStorage.getItem(REMOVED_STORAGE_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveLocalRemovedMembers(list) {
+  try {
+    localStorage.setItem(REMOVED_STORAGE_KEY, JSON.stringify(list));
+  } catch {}
+}
+
+async function loadRemovedMembers() {
+  const localList = getLocalRemovedMembers();
+  try {
+    const { data, error } = await sb
+      .from("removed_members")
+      .select("*")
+      .order("removed_at", { ascending: false });
+    if (!error && Array.isArray(data)) {
+      const merged = [...data];
+      localList.forEach(item => {
+        if (!merged.some(d => String(d.member_id || d.id) === String(item.member_id || item.id) && d.removed_at === item.removed_at)) {
+          merged.push(item);
+        }
+      });
+      allRemovedMembers = merged;
+      return;
+    }
+  } catch {}
+  allRemovedMembers = localList;
+}
+
+function renderRemovedMembers() {
+  const tbody = document.getElementById("removedMembersTable");
+  if (!tbody) return;
+  if (!allRemovedMembers.length) {
+    tbody.innerHTML = `<tr><td colspan="6" class="center-empty">لا يوجد أعضاء مُزالون في الأرشيف</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = allRemovedMembers.map(r => `
+    <tr>
+      <td><b>${escapeHtml(r.full_name || "-")}</b></td>
+      <td><span class="badge badge-purple">${escapeHtml(r.unit || "-")}</span></td>
+      <td>${escapeHtml(r.phone || "-")}</td>
+      <td>${escapeHtml(r.birth_date || "-")}</td>
+      <td>${escapeHtml((r.removed_at || "").split("T")[0] || "-")}</td>
+      <td>${escapeHtml(r.reason || "-")}</td>
+    </tr>
+  `).join("");
+}
+
+async function removeMemberFromGroup(memberId) {
+  const member = allMembers.find(m => String(m.id) === String(memberId));
+  if (!member) return;
+
+  const confirmed = confirm(`هل أنت متأكد من إزالة (${member.full_name}) من الفوج مع حفظ بياناته في الأرشيف؟`);
+  if (!confirmed) return;
+
+  const reason = (prompt("سبب الإزالة (اختياري):", "") || "").trim() || "إزالة من الفوج";
+  const removedRecord = {
+    member_id: member.id,
+    full_name: member.full_name || "",
+    unit: member.unit || "",
+    phone: member.phone || "",
+    birth_date: member.birth_date || null,
+    reason,
+    removed_at: new Date().toISOString()
+  };
+
+  // حفظ البيانات في أرشيف Supabase إن وجد الجدول، وإلا حفظ محلياً كنسخة احتياطية
+  try {
+    await sb.from("removed_members").insert(removedRecord);
+  } catch {}
+  const localList = getLocalRemovedMembers();
+  localList.unshift(removedRecord);
+  saveLocalRemovedMembers(localList);
+
+  const { error } = await sb.from("members").delete().eq("id", member.id);
+  if (error) {
+    alert("تم حفظ البيانات في الأرشيف لكن فشل حذف العضو من جدول الفوج: " + error.message);
+    return;
+  }
+
+  alert("تمت إزالة العضو وحفظ بياناته في قائمة المنشالين.");
+  loadDashboard();
 }
 
 function renderAttendanceForm() {
@@ -241,8 +371,8 @@ function renderAttendanceForm() {
   }
   box.innerHTML = members.map(m => `
     <div class="att-row">
-      <b>${m.full_name}</b>
-      <select class="att-status att-select" data-id="${m.id}" data-name="${m.full_name}">
+      <b>${escapeHtml(m.full_name)}</b>
+      <select class="att-status att-select" data-id="${m.id}" data-name="${escapeHtml(m.full_name)}">
         <option value="present">حاضر</option>
         <option value="late">متأخر</option>
         <option value="absent">غائب</option>
@@ -275,8 +405,8 @@ function renderAttendanceHistory() {
     return;
   }
   tbody.innerHTML = list.map(a => `
-    <tr><td>${a.member_name}</td><td>${a.unit}</td><td>${a.session_date}</td>
-    <td><span class="badge badge-${a.status}">${map[a.status] || a.status}</span></td><td>${a.notes || "-"}</td></tr>
+    <tr><td>${escapeHtml(a.member_name)}</td><td>${escapeHtml(a.unit)}</td><td>${a.session_date}</td>
+    <td><span class="badge badge-${a.status}">${map[a.status] || a.status}</span></td><td>${escapeHtml(a.notes || "-")}</td></tr>
   `).join("");
 }
 
@@ -287,8 +417,8 @@ function renderActivities() {
     return;
   }
   tbody.innerHTML = allActivities.map(act => `
-    <tr><td><b>${act.title}</b></td><td><span class="badge badge-purple">${act.unit}</span></td>
-    <td>${act.activity_date}</td><td>${act.description || "-"}</td>
+    <tr><td><b>${escapeHtml(act.title)}</b></td><td><span class="badge badge-purple">${escapeHtml(act.unit)}</span></td>
+    <td>${act.activity_date}</td><td>${escapeHtml(act.description || "-")}</td>
     <td><button class="btn-danger btn-xs" data-del-act="${act.id}">حذف</button></td></tr>
   `).join("");
   tbody.querySelectorAll("[data-del-act]").forEach(btn => {
@@ -307,10 +437,10 @@ function renderPersonProfile() {
   const presentCount = att.filter(x => x.status === "present").length;
   const absentCount = att.filter(x => x.status === "absent").length;
   box.innerHTML = `
-    <div><b>الاسم:</b> ${app ? app.full_name : att[0]?.member_name || music[0]?.full_name}</div>
-    <div><b>الفرقة:</b> ${app?.unit || music[0]?.unit || att[0]?.unit || "-"} | <b>الهاتف:</b> ${app?.phone || music[0]?.phone || "-"}</div>
-    <div><b>حالة الانتساب:</b> ${app?.status || "غير مسجل"} | <b>ملاحظات صحية:</b> ${app?.health_notes || "لا يوجد"}</div>
-    <div><b>الموسيقى:</b> ${music.length ? music.map(m => `${m.instrument} (${m.status})`).join("، ") : "لا يوجد"}</div>
+    <div><b>الاسم:</b> ${escapeHtml(app ? app.full_name : att[0]?.member_name || music[0]?.full_name)}</div>
+    <div><b>الفرقة:</b> ${escapeHtml(app?.unit || music[0]?.unit || att[0]?.unit || "-")} | <b>الهاتف:</b> ${escapeHtml(app?.phone || music[0]?.phone || "-")}</div>
+    <div><b>حالة الانتساب:</b> ${escapeHtml(app?.status || "غير مسجل")} | <b>ملاحظات صحية:</b> ${escapeHtml(app?.health_notes || "لا يوجد")}</div>
+    <div><b>الموسيقى:</b> ${music.length ? music.map(m => `${escapeHtml(m.instrument)} (${escapeHtml(m.status)})`).join("، ") : "لا يوجد"}</div>
     <div class="actions-sm"><b>سجل الحضور:</b> حاضر (${presentCount}) — غائب (${absentCount}) — إجمالي (${att.length})</div>
   `;
 }
@@ -326,10 +456,13 @@ async function loadDashboard() {
   ]);
   allApps = apps || []; allMembers = members || []; allMusic = music || [];
   allAttendance = att || []; allActivities = acts || [];
+  await loadRemovedMembers();
+
   document.getElementById("statMembers").textContent = allMembers.length;
   document.getElementById("statPending").textContent = allApps.filter(a => a.status === "pending").length;
   document.getElementById("statMusic").textContent = allMusic.filter(m => m.status === "pending").length;
-  renderFilters(); renderApps(); renderMusic(); renderAttendanceForm(); renderAttendanceHistory(); renderActivities(); renderPersonProfile(); renderNewsAdmin();
+  renderFilters(); renderApps(); renderMusic(); renderMembers(); renderRemovedMembers();
+  renderAttendanceForm(); renderAttendanceHistory(); renderActivities(); renderPersonProfile(); renderNewsAdmin();
 
   const finList = finances || [];
   let totalIn = 0, totalOut = 0;
@@ -343,7 +476,7 @@ async function loadDashboard() {
     const isIn = f.entry_type === "income";
     const dateTxt = f.entry_date || (f.created_at ? f.created_at.split("T")[0] : "-");
     return `<tr><td><span class="badge ${isIn ? "badge-in" : "badge-out"}">${isIn ? "مدخول" : "مصروف"}</span></td>
-            <td class="bold-num">${Number(f.amount).toFixed(2)}</td><td>${dateTxt}</td><td>${f.category || "-"}</td>
+            <td class="bold-num">${Number(f.amount).toFixed(2)}</td><td>${dateTxt}</td><td>${escapeHtml(f.category || "-")}</td>
             <td><button class="btn-danger btn-xs" data-del-fin="${f.id}">حذف</button></td></tr>`;
   }).join("") : `<tr><td colspan="5" class="center-empty">لا توجد حركات مالية بعد</td></tr>`;
   finBody.querySelectorAll("[data-del-fin]").forEach(btn => {
@@ -410,5 +543,14 @@ document.getElementById("financeForm").addEventListener("submit", async (e) => {
 });
 
 async function deleteFinance(id) { await sb.from("finances").delete().eq("id", id); loadDashboard(); }
+
+function escapeHtml(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
 
 loadNews();
