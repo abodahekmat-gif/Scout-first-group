@@ -40,7 +40,7 @@ document.querySelectorAll("[data-action]").forEach(el => {
 });
 
 function showSection(name) {
-  ["home", "apply", "music", "admin"].forEach(sec => {
+  ["home", "what", "apply", "music", "admin"].forEach(sec => {
     document.getElementById("sec-" + sec).classList.toggle("hidden", name !== sec);
     const navBtn = document.getElementById("nav-" + sec);
     if (navBtn) navBtn.classList.toggle("active", name === sec);
@@ -343,7 +343,6 @@ async function removeMemberFromGroup(memberId) {
     removed_at: new Date().toISOString()
   };
 
-  // حفظ البيانات في أرشيف Supabase إن وجد الجدول، وإلا حفظ محلياً كنسخة احتياطية
   try {
     await sb.from("removed_members").insert(removedRecord);
   } catch {}
